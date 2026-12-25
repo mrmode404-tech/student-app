@@ -17,6 +17,10 @@ jobs:
           gradle-version: 8.7
       - run: |
           cd "$(dirname "$(find . -name settings.gradle | head -n 1)")"
+          if [ -f "$GITHUB_WORKSPACE/icon.png" ]; then
+            rm -f app/src/main/res/drawable/ic_launcher.xml
+            cp "$GITHUB_WORKSPACE/icon.png" app/src/main/res/drawable/ic_launcher.png
+          fi
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
